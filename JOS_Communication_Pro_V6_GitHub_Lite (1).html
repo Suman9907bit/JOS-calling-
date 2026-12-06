@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071f29">
+<title>JOS Communication Pro | Jana Online Service</title>
+<style>
+:root{--bg:#071820;--panel:#0d2731;--panel2:#123640;--line:#234650;--teal:#21c6b2;--mint:#9af0df;--white:#f4fffd;--muted:#9ab4b8;--red:#ff5964;--green:#22c983;--shadow:0 22px 70px #00101480}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 12% 0%,#16434b 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#102e3b 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.app{width:min(100%,1120px);min-height:100dvh;margin:auto;padding:20px;display:flex;flex-direction:column}
+.header{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid #ffffff12;background:#0b2630c9;backdrop-filter:blur(18px);border-radius:20px;box-shadow:var(--shadow)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#a1f6e5,#13a895);display:grid;place-items:center;color:#06333a;font-size:23px;font-weight:900;box-shadow:0 8px 22px #19b7a344}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:14px}.tag{font-size:10px;color:#9ecac7;letter-spacing:1.7px;margin-top:4px}.spacer{flex:1}
+.iconbtn{width:40px;height:40px;border:1px solid #ffffff1c;border-radius:13px;background:#ffffff0c;font-size:17px}
+.status{display:flex;align-items:center;gap:8px;color:#b7d8d5;font-size:11px;margin:18px 4px 0}.dot{width:8px;height:8px;background:#3de39d;border-radius:50%;box-shadow:0 0 0 5px #3de39d20}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);gap:18px;margin-top:18px;flex:1}
+.panel{border:1px solid #ffffff13;background:linear-gradient(155deg,#102f39ed,#0b222b);border-radius:25px;padding:22px;box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:space-between}
+.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #9af0df18;border-radius:50%;right:-110px;top:-140px;box-shadow:0 0 0 28px #9af0df08,0 0 0 58px #9af0df06}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:2px;color:var(--mint)}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.4px;line-height:1.08;margin:12px 0}.lead{color:#b3ccce;line-height:1.7;font-size:13px;max-width:510px}
+.hero-content{position:relative;z-index:1}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:14px;padding:13px 17px;font-size:12px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#18a995,#2ad4b9);color:#052b30;box-shadow:0 9px 24px #13b39a35}.secondary{background:#ffffff0c;border:1px solid #ffffff1c;color:#e5f7f4}.danger{background:#ff59641a;border:1px solid #ff596455;color:#ff9299}
+.quickstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1;margin-top:35px}.stat{padding:13px;border:1px solid #ffffff12;background:#ffffff08;border-radius:16px}.stat b{display:block;font-size:19px}.stat small{color:var(--muted);font-size:10px}
+.side{display:flex;flex-direction:column;gap:14px}.section-title{font-size:13px;font-weight:850;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title small{font-size:10px;color:var(--muted);font-weight:500}
+.actionrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #ffffff12;background:#ffffff07;border-radius:15px;margin-top:9px;text-align:left;width:100%}.actionrow:hover{background:#ffffff10}.tileicon{width:38px;height:38px;border-radius:12px;background:#1b625e;color:#a7f4e4;display:grid;place-items:center;font-size:17px;flex:none}.actionrow b{display:block;font-size:12px}.actionrow small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.history-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff10}.history-icon{width:32px;height:32px;border-radius:11px;background:#ffffff0c;display:grid;place-items:center}.history-item b{font-size:11px}.history-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.empty{color:var(--muted);font-size:11px;line-height:1.6}
+.footer{text-align:center;color:#78999e;font-size:10px;padding:18px 5px 5px}.footer b{color:#9ce9db;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:#020d12eF;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(12px)}.overlay.show{display:flex}
+.call-screen{width:min(100%,480px);min-height:min(850px,calc(100dvh - 36px));border:1px solid #ffffff16;border-radius:30px;background:radial-gradient(circle at 50% 20%,#16464e,#0a202a 54%,#06171f);box-shadow:0 30px 100px #000a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 22px 20px;position:relative;overflow:hidden}
+.call-screen:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid #ffffff0d;top:80px;left:calc(50% - 170px);box-shadow:0 0 0 30px #ffffff05,0 0 0 65px #ffffff03}
+.call-top{width:100%;display:flex;justify-content:space-between;align-items:center;color:#b7d5d6;font-size:10px;letter-spacing:1.4px;position:relative;z-index:1}
+.call-person{position:relative;z-index:1;margin:auto 0 18px}.avatar{width:156px;height:156px;margin:0 auto 20px;border-radius:38px;background:linear-gradient(145deg,#a0f4e2,#078d86);display:grid;place-items:center;overflow:hidden;box-shadow:0 16px 40px #00c7ac35,0 0 0 8px #ffffff0d;border:1px solid #ffffff28}.avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:44% 28%}
+.call-label{font-size:10px;letter-spacing:2.2px;color:var(--mint);font-weight:900;text-transform:uppercase}.person-name{font-size:27px;font-weight:850;margin:9px 0 5px;letter-spacing:-.7px}.person-sub{font-size:12px;color:#a9c3c6}.timer{font-size:14px;color:#d8f4ee;font-variant-numeric:tabular-nums;margin-top:14px;letter-spacing:1px}
+.wave{height:30px;display:flex;align-items:center;justify-content:center;gap:4px;margin:17px auto 0;opacity:.18}.wave.active{opacity:1}.wave span{width:3px;height:8px;border-radius:8px;background:#58e2cc;animation:wave .7s ease-in-out infinite alternate}.wave span:nth-child(2n){animation-delay:.15s}.wave span:nth-child(3n){animation-delay:.3s}@keyframes wave{to{height:26px}}
+.call-actions{position:relative;z-index:1;width:100%;margin-top:auto}.incoming-actions{display:flex;justify-content:space-around;align-items:center;padding:20px 0 12px}.round{width:66px;height:66px;border:0;border-radius:50%;font-size:25px;box-shadow:0 10px 25px #0005}.accept{background:linear-gradient(145deg,#39e49a,#13a968);color:#052d22;animation:ring 1.5s infinite}.reject{background:linear-gradient(145deg,#ff7880,#df394b);color:white}@keyframes ring{50%{box-shadow:0 0 0 12px #31d78b19,0 10px 25px #0005}}
+.control-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;margin:20px 0 24px}.control{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#d5e9e8;font-size:10px}.control .circle{width:54px;height:54px;border:1px solid #ffffff20;border-radius:50%;background:#ffffff10;display:grid;place-items:center;font-size:19px}.control.active .circle{background:#a0f4e2;color:#06343a;border-color:#a0f4e2}.endcall{width:70px;height:70px;border:0;border-radius:50%;background:linear-gradient(145deg,#ff737b,#df3549);color:white;font-size:27px;box-shadow:0 12px 28px #f23f5050}
+.transcript{width:100%;max-height:88px;overflow:auto;background:#ffffff09;border:1px solid #ffffff12;border-radius:14px;text-align:left;padding:10px 12px;font-size:11px;line-height:1.55;color:#c9e0df;margin-top:12px}.transcript b{color:#86ead8}
+.dialpad{width:100%;max-width:280px;margin:4px auto 14px}.dial-display{height:30px;font-size:19px;letter-spacing:5px;color:#dffbf4}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.key{height:43px;border-radius:13px;background:#ffffff0c;border:1px solid #ffffff17;font-size:18px;font-weight:750}.key small{display:block;font-size:7px;color:#8caeb0;letter-spacing:1px}
+.modal{width:min(100%,480px);max-height:88dvh;overflow:auto;border:1px solid #ffffff1c;border-radius:24px;background:#102d36;padding:22px;box-shadow:var(--shadow)}.modal h2{font-size:20px;margin:0 0 6px}.modal p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 16px}.lang-list{display:grid;gap:9px}.lang{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff08}.lang .num{width:34px;height:34px;border-radius:11px;background:#1c635e;color:#b4f7e8;display:grid;place-items:center;font-weight:900}.lang b{display:block;font-size:13px}.lang small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menuitem{display:flex;gap:9px;align-items:center;text-align:left;padding:11px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff14;min-height:55px}.menuitem .n{width:27px;height:27px;display:grid;place-items:center;background:#1b625e;color:#baf6e8;border-radius:9px;font-weight:900;flex:none}.menuitem b{font-size:11px;line-height:1.35}
+.toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#d9fff4;color:#06353a;border-radius:12px;padding:11px 16px;font-size:11px;font-weight:750;box-shadow:var(--shadow);transition:.2s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:760px){.app{padding:12px}.main{grid-template-columns:1fr}.hero{min-height:390px}.panel{padding:18px}.header{border-radius:17px}.quickstats{margin-top:25px}}
+@media(max-width:390px){.app{padding:8px}.brand{font-size:12px}.tag{font-size:8px}.logo{width:40px;height:40px}.panel{padding:16px}.call-screen{min-height:calc(100dvh - 12px);border-radius:23px;padding:18px 16px}.avatar{width:96px;height:96px}.person-name{font-size:24px}.round{width:60px;height:60px}}
+@media(min-width:761px){.call-screen{min-height:min(850px,calc(100dvh - 36px))}}
+
+/* Minimal smart standby screen */
+@media(min-width:700px){.main{grid-template-columns:1fr;max-width:680px;margin:24px auto;align-items:center;width:100%}}
+.hero{min-height:240px;justify-content:center;text-align:center;align-items:center}
+.hero-content{width:100%}.hero-actions{justify-content:center}.quickstats,.side,.status,.footer{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="header">
+  <div class="logo">☎</div><div><div class="brand">JOS COMMUNICATION PRO</div><div class="tag">JANA ONLINE SERVICE · VIRTUAL CALLING</div></div>
+  <div class="spacer"></div><button class="iconbtn" id="soundToggle" title="Voice sound">🔊</button><button class="iconbtn" id="helpBtn" title="Help">?</button>
+ </header>
+ <div class="status"><span class="dot"></span><span id="headerStatus">SYSTEM READY</span><span class="spacer"></span><span>VERSION 2.0</span></div>
+ <main class="main">
+  <section class="panel hero">
+   <div class="hero-content"><div class="eyebrow">JOS ASSOCIATED</div><h1>JOS Smart Call</h1>
+    <div class="hero-actions"><button class="btn primary" id="callBtn">☎ &nbsp; Start Virtual Call</button><button class="btn secondary" id="outgoingBtn">↗ &nbsp; Quick Connect</button></div>
+   </div>
+   <div class="quickstats"><div class="stat"><b>03</b><small>Languages</small></div><div class="stat"><b>24/7</b><small>Virtual access</small></div><div class="stat"><b>10+</b><small>Help topics</small></div></div>
+  </section>
+  <aside class="side">
+   <section class="panel"><div class="section-title">Quick Access <small>Tap to connect</small></div>
+    <button class="actionrow" data-topic="0"><span class="tileicon">✦</span><span><b>Smart Voice Assistant</b><small>Ask a question by voice</small></span></button>
+    <button class="actionrow" data-topic="1"><span class="tileicon">⌂</span><span><b>Website Information</b><small>JOS website and digital tools</small></span></button>
+    <button class="actionrow" data-topic="2"><span class="tileicon">♙</span><span><b>Account & Registration</b><small>Registration, login and status</small></span></button>
+    <button class="actionrow" data-topic="7"><span class="tileicon">⚙</span><span><b>Technical Support</b><small>Get help with technical issues</small></span></button>
+   </section>
+   <section class="panel"><div class="section-title">Recent Calls <small id="historyCount">0 calls</small></div><div id="historyList" class="empty">Your recent virtual calls will appear here.</div></section>
+  </aside>
+ </main>
+ <footer class="footer"><b>JOS COMMUNICATION PRO</b> · Powered by browser voice technology<br><a href="https://suman9907bit.github.io/Add-page/" target="_blank" rel="noopener" style="color:#9ce9db">Official Website</a></footer>
+</div>
+
+<div class="overlay" id="callOverlay" aria-modal="true" role="dialog">
+ <section class="call-screen">
+  <div class="call-top"><span id="callTopLabel">JOS VIRTUAL CALL</span><button class="iconbtn" id="closeCall" title="Close">×</button></div>
+  <div class="call-person">
+   <div class="avatar" id="callerAvatar"><img src="jos-support-agent.webp" alt="JOS customer support assistant at her computer"></div>
+   <div class="call-label" id="callState">INCOMING VIRTUAL CALL</div>
+   <div class="person-name" id="callTitle">Jana Online Service</div>
+   <div class="person-sub" id="callSub">JOS Associated · Customer Support</div>
+   <div class="timer" id="callTimer">Incoming call…</div>
+   <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="call-actions" id="incomingActions">
+   
+   <div class="incoming-actions"><button class="round reject" id="rejectBtn" aria-label="Reject call">✕</button><button class="round accept" id="acceptBtn" aria-label="Accept call">☎</button></div>
+   
+  </div>
+  <div class="call-actions hidden" id="activeActions">
+   <div class="control-grid">
+    <button class="control" id="muteBtn"><span class="circle">🎙</span><span>Mute</span></button>
+    <button class="control" id="speakerBtn"><span class="circle">🔊</span><span>Speaker</span></button>
+    <button class="control" id="keypadBtn"><span class="circle">▦</span><span>Keypad</span></button>
+    <button class="control" id="menuBtn"><span class="circle">☷</span><span>Services</span></button>
+    <button class="control" id="micBtn"><span class="circle">🎤</span><span>Speak</span></button>
+    <button class="control" id="repeatBtn"><span class="circle">↻</span><span>Repeat</span></button>
+   </div>
+   <div class="dialpad hidden" id="dialpad"><div class="dial-display" id="dialDisplay"></div><div class="keys" id="keypad">
+    <button class="key" data-key="1">1</button><button class="key" data-key="2">2<small>ABC</small></button><button class="key" data-key="3">3<small>DEF</small></button>
+    <button class="key" data-key="4">4<small>GHI</small></button><button class="key" data-key="5">5<small>JKL</small></button><button class="key" data-key="6">6<small>MNO</small></button>
+    <button class="key" data-key="7">7<small>PQRS</small></button><button class="key" data-key="8">8<small>TUV</small></button><button class="key" data-key="9">9<small>WXYZ</small></button>
+    <button class="key" data-key="*">*</button><button class="key" data-key="0">0<small>ASSISTANT</small></button><button class="key" data-key="#">#</button>
+   </div></div>
+   <div class="transcript" id="transcript" aria-live="polite"><b>JOS:</b> Welcome to Jana Online Service. How may I help you?</div>
+   <div style="margin-top:18px"><button class="endcall" id="endBtn" aria-label="End call">☎</button><div style="font-size:10px;color:#ff9da3;margin-top:8px">End Call</div></div>
+  </div>
+ </section>
+</div>
+
+<div class="overlay" id="languageOverlay" aria-modal="true" role="dialog">
+ <div class="modal"><div class="eyebrow">CALL SETUP · LANGUAGE</div><h2 id="langTitle">Select your language</h2><p id="langDesc">Choose your preferred language to continue the virtual call.</p>
+  <div class="lang-list">
+   <button class="lang" data-lang="bn"><span class="num">1</span><span><b>বাংলা</b><small>বাংলা ভাষায় কথা বলুন</small></span></button>
+   <button class="lang" data-lang="en"><span class="num">2</span><span><b>English</b><small>Continue in English</small></span></button>
+   <button class="lang" data-lang="hi"><span class="num">3</span><span><b>हिन्दी</b><small>हिन्दी में बात करें</small></span></button>
+  </div><p id="langTimer" style="margin:13px 0 0;text-align:center">Select a language</p>
+ </div>
+</div>
+<div class="overlay" id="menuOverlay" aria-modal="true" role="dialog">
+ <div class="modal"><div class="eyebrow">JOS SERVICE DIRECTORY</div><h2 id="menuTitle">How can we help?</h2><p id="menuDesc">Choose a topic or ask by voice.</p><div class="menu-grid" id="menuGrid"></div><button class="btn secondary" id="closeMenu" style="width:100%;margin-top:14px">Close menu</button></div>
+</div>
+<div class="overlay" id="helpOverlay" aria-modal="true" role="dialog">
+ <div class="modal"><div class="eyebrow">HELP CENTRE</div><h2>How to use JOS Communication</h2><p>Tap Start Virtual Call, then Accept. Select বাংলা, English or हिन्दी. Use Speak to ask a question, Services to browse topics, or Keypad to enter a menu number. Press * to repeat the menu and # to open services. This is a simulated virtual call, not a cellular or internet phone call.</p><button class="btn primary" id="closeHelp" style="width:100%">Got it</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const JOS_KB = {
+  bn: {
+    welcome:"ওয়েলকাম টু জানা অনলাইন সার্ভিস। আপনার পছন্দের ভাষা নির্বাচন করুন। বাংলা ভাষার জন্য ১ চাপুন, ইংরেজির জন্য ২ চাপুন, হিন্দির জন্য ৩ চাপুন।",
+    languagePrompt:"আপনার পছন্দের ভাষা নির্বাচন করুন। বাংলা ভাষার জন্য ১, ইংরেজির জন্য ২, হিন্দির জন্য ৩ চাপুন।",
+    menuPrompt:"আপনাকে কীভাবে সাহায্য করতে পারি? একটি বিষয় নির্বাচন করুন অথবা মাইক্রোফোনে আপনার সমস্যাটি বলুন।",
+    menuTitle:"আপনার কী সাহায্য প্রয়োজন?",
+    menuDesc:"একটি বিষয় বেছে নিন অথবা নিজের সমস্যাটি বলুন।",
+    goodbye:"জানা অনলাইন সার্ভিসে যোগাযোগ করার জন্য ধন্যবাদ। আপনার দিনটি ভালো কাটুক। বিদায়।",
+    noInput:"দুঃখিত, আপনার কথা বুঝতে পারিনি। আবার বলুন অথবা ডায়াল প্যাড ব্যবহার করুন।",
+    noAnswer:"দুঃখিত, এই বিষয়ে আমার কাছে এখনো তথ্য নেই। অনুগ্রহ করে টেকনিক্যাল সাপোর্টে যোগাযোগ করুন।",
+    askMore:"আপনার কি অন্য কোনো বিষয়ে সাহায্য প্রয়োজন? প্রয়োজন হলে সমস্যাটি বলুন, অথবা কল শেষ করতে End Call চাপুন।",
+    topics:[
+      {n:"1",title:"ওয়েবসাইট তথ্য",keys:["website","ওয়েবসাইট","সাইট","jos website"],answer:"জানা অনলাইন সার্ভিসের ওয়েবসাইটে আপনি বিভিন্ন অনলাইন পরিষেবা, অ্যাকাউন্ট, আপডেট এবং সাপোর্টের তথ্য পাবেন। হোম পেজ থেকে প্রয়োজনীয় বিভাগ নির্বাচন করুন।"},
+      {n:"2",title:"রেজিস্ট্রেশন ও অ্যাকাউন্ট",keys:["registration","register","রেজিস্ট্রেশন","নিবন্ধন","account","অ্যাকাউন্ট"],answer:"JOS অ্যাকাউন্ট তৈরি করতে Registration পেজে যান এবং প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন। রেজিস্ট্রেশনের পরে অ্যাডমিন অ্যাকাউন্ট যাচাই ও সক্রিয় করবেন।"},
+      {n:"3",title:"লগইন ও OTP সমস্যা",keys:["login","লগইন","otp","ওটিপি","password","পাসওয়ার্ড"],answer:"লগইন বা OTP সমস্যা হলে প্রথমে User ID ও Password সঠিক আছে কি না দেখুন। OTP ইমেইলে না এলে Inbox এবং Spam Folder পরীক্ষা করুন। কিছুক্ষণ পরে আবার চেষ্টা করুন।"},
+      {n:"4",title:"অনলাইন পরিষেবা",keys:["service","services","পরিষেবা","সার্ভিস","কাজ"],answer:"JOS ওয়েবসাইটের Services বিভাগে উপলব্ধ অনলাইন পরিষেবাগুলি দেখতে পারবেন। আপনার প্রয়োজন অনুযায়ী পরিষেবা নির্বাচন করুন। কোনো পরিষেবা না বুঝলে তার নাম বলুন।"},
+      {n:"5",title:"পেমেন্ট ও চার্জ",keys:["payment","পেমেন্ট","টাকা","চার্জ","ফি","price"],answer:"কোনো পরিষেবার পেমেন্ট করার আগে ওয়েবসাইটে দেখানো চার্জ যাচাই করুন। পেমেন্টের রসিদ বা Transaction ID সংরক্ষণ করুন। নিশ্চিত না হয়ে কাউকে টাকা পাঠাবেন না।"},
+      {n:"6",title:"ট্রেনিং ও কোর্স",keys:["training","course","কোর্স","প্রশিক্ষণ","শিক্ষা"],answer:"JOS-এর ট্রেনিং ও কোর্স সংক্রান্ত তথ্যের জন্য Training বা Course বিভাগ দেখুন। কোর্সের বিষয়, সময় ও ফি সম্পর্কে অফিস থেকে নিশ্চিত হয়ে নিন।"},
+      {n:"7",title:"টেকনিক্যাল সাপোর্ট",keys:["technical","support","সমস্যা","কাজ করছে না","খুলছে না","error","এরর"],answer:"টেকনিক্যাল সমস্যার ক্ষেত্রে পেজটি একবার রিফ্রেশ করুন, ইন্টারনেট সংযোগ পরীক্ষা করুন এবং Chrome-এর আপডেটেড সংস্করণ ব্যবহার করুন। সমস্যা থাকলে Technical Support বিভাগে জানান।"},
+      {n:"8",title:"অভিযোগ ও সাহায্য",keys:["complaint","অভিযোগ","help","সাহায্য","ticket","টিকিট"],answer:"অভিযোগ জানাতে Help and Support অথবা Complaint বিভাগ ব্যবহার করুন। সমস্যার বিবরণ, User ID এবং যোগাযোগের তথ্য দিয়ে Support Ticket জমা দিন।"},
+      {n:"9",title:"যোগাযোগের তথ্য",keys:["contact","যোগাযোগ","ঠিকানা","ফোন","ইমেইল","email"],answer:"Jana Online Service-এর সঙ্গে যোগাযোগের জন্য ওয়েবসাইটের Contact এবং Technical Support বিভাগ ব্যবহার করুন। সেখানে প্রকাশিত যোগাযোগের তথ্য অনুসরণ করুন।"},
+      {n:"0",title:"স্মার্ট সহকারী",keys:["assistant","সহকারী","প্রশ্ন","বলুন"],answer:"আমি JOS Smart Voice Assistant। JOS ওয়েবসাইট, রেজিস্ট্রেশন, লগইন, OTP, পরিষেবা এবং সাপোর্ট সম্পর্কে প্রশ্ন করতে পারেন।"}
+    ]
+  },
+  en: {
+    welcome:"Welcome to Jana Online Service. Please select your preferred language. Press 1 for Bengali, press 2 for English, or press 3 for Hindi.",
+    languagePrompt:"Please select your language. Press 1 for Bengali, 2 for English, or 3 for Hindi.",
+    menuPrompt:"How can I help you today? Choose a topic or tap Speak and tell me your problem.",
+    menuTitle:"How can we help?",
+    menuDesc:"Choose a topic or ask your question by voice.",
+    goodbye:"Thank you for calling Jana Online Service. Have a nice day. Goodbye.",
+    noInput:"Sorry, I could not understand. Please say that again or use the dial pad.",
+    noAnswer:"Sorry, I do not have information about that topic yet. Please contact technical support.",
+    askMore:"Do you need help with anything else? Ask another question, or press End Call to disconnect.",
+    topics:[
+      {n:"1",title:"Website information",keys:["website","site","web page"],answer:"The Jana Online Service website provides information about online services, user accounts, updates and support. Select the required section from the home page."},
+      {n:"2",title:"Registration and account",keys:["registration","register","account","sign up"],answer:"To create a JOS account, open the Registration page and submit the required details correctly. After registration, an administrator may need to verify and activate your account."},
+      {n:"3",title:"Login and OTP problem",keys:["login","otp","password","verification code"],answer:"For login or OTP issues, first check your User ID and password. If the OTP email does not arrive, check your Inbox and Spam folder, then try again after a short wait."},
+      {n:"4",title:"Online services",keys:["service","services","online work"],answer:"Open the Services section of the JOS website to see the available online services. Select the service you need. You can tell me the service name if you need more information."},
+      {n:"5",title:"Payment and charges",keys:["payment","charge","fee","price","money"],answer:"Before paying for a service, verify the displayed charge on the website. Keep your receipt or transaction ID. Do not send money if the payment details are unclear."},
+      {n:"6",title:"Training and courses",keys:["training","course","class","learning"],answer:"For JOS training and course information, visit the Training or Courses section. Confirm course topics, duration and fees with the office."},
+      {n:"7",title:"Technical support",keys:["technical","support","problem","not working","error","page not open"],answer:"For technical issues, refresh the page, check your internet connection and use an updated version of Chrome. If the issue continues, contact Technical Support."},
+      {n:"8",title:"Complaint and help",keys:["complaint","help","ticket","report a problem"],answer:"To submit a complaint, open Help and Support or the Complaint section. Include your User ID, a clear problem description and contact details in your support ticket."},
+      {n:"9",title:"Contact information",keys:["contact","address","phone","email","office"],answer:"To contact Jana Online Service, use the Contact and Technical Support section of the website and follow the contact details published there."},
+      {n:"0",title:"Smart assistant",keys:["assistant","ask","question"],answer:"I am the JOS Smart Voice Assistant. You can ask me about the JOS website, registration, login, OTP, services and support."}
+    ]
+  },
+  hi: {
+    welcome:"जन ऑनलाइन सर्विस में आपका स्वागत है। कृपया अपनी भाषा चुनें। बंगाली के लिए 1, अंग्रेज़ी के लिए 2 और हिंदी के लिए 3 दबाएँ।",
+    languagePrompt:"कृपया अपनी भाषा चुनें। बंगाली के लिए 1, अंग्रेज़ी के लिए 2 या हिंदी के लिए 3 दबाएँ।",
+    menuPrompt:"मैं आपकी क्या सहायता कर सकता हूँ? कोई विषय चुनें या माइक्रोफ़ोन से अपनी समस्या बताएं।",
+    menuTitle:"आपको किस विषय में सहायता चाहिए?",
+    menuDesc:"कोई विषय चुनें या बोलकर अपना प्रश्न पूछें।",
+    goodbye:"जन ऑनलाइन सर्विस से संपर्क करने के लिए धन्यवाद। आपका दिन शुभ हो। नमस्ते।",
+    noInput:"क्षमा करें, मैं आपकी बात समझ नहीं पाया। कृपया फिर से बोलें या डायल पैड का उपयोग करें।",
+    noAnswer:"क्षमा करें, इस विषय पर मेरे पास अभी जानकारी नहीं है। कृपया तकनीकी सहायता से संपर्क करें।",
+    askMore:"क्या आपको किसी और विषय में सहायता चाहिए? अपना प्रश्न पूछें या कॉल समाप्त करने के लिए End Call दबाएँ।",
+    topics:[
+      {n:"1",title:"वेबसाइट जानकारी",keys:["website","वेबसाइट","site"],answer:"जन ऑनलाइन सर्विस की वेबसाइट पर ऑनलाइन सेवाओं, अकाउंट, अपडेट और सहायता की जानकारी उपलब्ध है। होम पेज से आवश्यक विभाग चुनें।"},
+      {n:"2",title:"रजिस्ट्रेशन और अकाउंट",keys:["registration","register","रजिस्ट्रेशन","अकाउंट"],answer:"JOS अकाउंट बनाने के लिए Registration पेज खोलें और आवश्यक जानकारी सही भरें। रजिस्ट्रेशन के बाद एडमिन द्वारा अकाउंट सत्यापित और सक्रिय किया जा सकता है।"},
+      {n:"3",title:"लॉगिन और OTP समस्या",keys:["login","लॉगिन","otp","पासवर्ड"],answer:"लॉगिन या OTP की समस्या में पहले User ID और Password जाँचें। OTP ईमेल न मिलने पर Inbox और Spam Folder देखें और थोड़ी देर बाद फिर कोशिश करें।"},
+      {n:"4",title:"ऑनलाइन सेवाएँ",keys:["service","services","सेवा","सर्विस"],answer:"JOS वेबसाइट के Services विभाग में उपलब्ध ऑनलाइन सेवाएँ देख सकते हैं। अपनी आवश्यकता के अनुसार सेवा चुनें।"},
+      {n:"5",title:"भुगतान और शुल्क",keys:["payment","भुगतान","चार्ज","फीस","पैसा"],answer:"किसी सेवा का भुगतान करने से पहले वेबसाइट पर दिखाया गया शुल्क जाँचें। रसीद या Transaction ID सुरक्षित रखें।"},
+      {n:"6",title:"ट्रेनिंग और कोर्स",keys:["training","course","कोर्स","प्रशिक्षण"],answer:"JOS ट्रेनिंग और कोर्स की जानकारी के लिए Training या Courses विभाग देखें। कोर्स, अवधि और फीस की पुष्टि कार्यालय से करें।"},
+      {n:"7",title:"तकनीकी सहायता",keys:["technical","support","समस्या","error","काम नहीं"],answer:"तकनीकी समस्या में पेज रिफ्रेश करें, इंटरनेट जाँचें और Chrome का अपडेटेड संस्करण इस्तेमाल करें। समस्या बनी रहे तो Technical Support से संपर्क करें।"},
+      {n:"8",title:"शिकायत और मदद",keys:["complaint","शिकायत","help","मदद","ticket"],answer:"शिकायत दर्ज करने के लिए Help and Support या Complaint विभाग खोलें। User ID और समस्या का स्पष्ट विवरण देकर Support Ticket भेजें।"},
+      {n:"9",title:"संपर्क जानकारी",keys:["contact","संपर्क","पता","फोन","email"],answer:"Jana Online Service से संपर्क करने के लिए वेबसाइट के Contact और Technical Support विभाग में प्रकाशित जानकारी का उपयोग करें।"},
+      {n:"0",title:"स्मार्ट सहायक",keys:["assistant","सहायक","प्रश्न"],answer:"मैं JOS Smart Voice Assistant हूँ। आप वेबसाइट, रजिस्ट्रेशन, लॉगिन, OTP, सेवाओं और सहायता के बारे में पूछ सकते हैं।"}
+    ]
+  }
+};
+
+// Expanded verified JOS knowledge: official website, support, account and service guidance.
+const JOS_EXTRA = {
+ bn:[
+  {n:"i",title:"JOS-এর অফিসিয়াল ওয়েবসাইট",keys:["jos website","official website","ওয়েবসাইট লিংক","জস ওয়েবসাইট","jana online service website","লিংক দিন"],answer:"Jana Online Service-এর অফিসিয়াল ওয়েবসাইট হলো suman9907bit.github.io/Add-page। ওয়েবসাইটে Services, Digital Tools, Updates এবং Contact বিভাগ থেকে প্রয়োজনীয় তথ্য ও লিংক খুঁজে নিতে পারবেন।"},
+  {n:"i",title:"অ্যাকাউন্ট অ্যাক্টিভেশন",keys:["activation","active account","অ্যাক্টিভ","অ্যাক্টিভেশন","pending account","account pending"],answer:"রেজিস্ট্রেশনের পরে আপনার অ্যাকাউন্ট সঙ্গে সঙ্গে চালু নাও হতে পারে। অ্যাডমিন যাচাই করে অ্যাকাউন্ট Active করলে লগইন করতে পারবেন। Pending দেখালে কিছুক্ষণ পরে Account Status পরীক্ষা করুন অথবা Support-এ যোগাযোগ করুন।"},
+  {n:"i",title:"My Assigned Services",keys:["assigned services","আমার সার্ভিস","assigned service","সার্ভিস দেখাচ্ছে না"],answer:"My Assigned Services বিভাগে অ্যাডমিন আপনার অ্যাকাউন্টে যে পরিষেবাগুলি বরাদ্দ করেছেন সেগুলি দেখতে পাবেন। কোনো পরিষেবা না দেখালে অ্যাকাউন্টের অবস্থা পরীক্ষা করুন এবং অ্যাডমিন বা Support-এ জানান।"},
+  {n:"i",title:"Digital ID Card",keys:["digital id","id card","আইডি কার্ড","ডিজিটাল কার্ড","barcode","বারকোড"],answer:"আপনার JOS Digital ID Card অ্যাকাউন্ট বা ড্যাশবোর্ডের ID Card বিভাগে পাওয়া গেলে সেখান থেকে খুলুন। কার্ডে থাকা তথ্য মিলিয়ে নিন। কার্ড না দেখালে Support-এ User ID দিয়ে জানান।"},
+  {n:"i",title:"Account Status Check",keys:["account status","status check","অ্যাকাউন্ট স্ট্যাটাস","স্ট্যাটাস চেক","inactive","pending"],answer:"Account Status Check পেজে User ID অথবা রেজিস্ট্রেশনের সময় দেওয়া মোবাইল নম্বর দিয়ে বর্তমান অবস্থা পরীক্ষা করুন। Active, Inactive বা Pending যা দেখাবে সেই অনুযায়ী পরবর্তী পদক্ষেপ নিন।"},
+  {n:"i",title:"Notifications ও Updates",keys:["notification","নোটিফিকেশন","updates","আপডেট","notice","নোটিশ"],answer:"JOS-এর গুরুত্বপূর্ণ ঘোষণা ও আপডেটের জন্য ওয়েবসাইটের Notice বা Updates বিভাগ এবং আপনার অ্যাকাউন্টের Notifications পরীক্ষা করুন। কোনো নোটিশ বুঝতে অসুবিধা হলে তার বিষয়টি বলুন।"},
+  {n:"i",title:"নিরাপত্তা ও OTP",keys:["security","নিরাপত্তা","otp share","ওটিপি কাউকে","password share","পাসওয়ার্ড কাউকে"],answer:"আপনার Password বা OTP কখনো অন্য কাউকে বলবেন না। OTP শুধু নিজের লগইন প্রক্রিয়ায় ব্যবহার করুন। সন্দেহজনক লগইন বা অ্যাকাউন্ট সমস্যায় Password পরিবর্তন করুন এবং JOS Support-এ জানান।"},
+  {n:"i",title:"সরকারি পোর্টাল সংক্রান্ত সতর্কতা",keys:["government","সরকারি","government portal","সরকারি ওয়েবসাইট","আবেদন অনুমোদন","সরকারি সংস্থা"],answer:"Jana Online Service কোনো সরকারি সংস্থা নয়। JOS প্রয়োজনীয় সরকারি ও বেসরকারি ওয়েবসাইটের লিংক এবং ডিজিটাল কাজে সহায়তা দেয়। আবেদন অনুমোদন, সরকারি নথি বা পেমেন্টের ফলাফলের নিশ্চয়তা JOS দেয় না। আবেদন বা পেমেন্টের আগে সংশ্লিষ্ট অফিসিয়াল পোর্টালের নিয়ম যাচাই করুন।"},
+  {n:"i",title:"পরিষেবার ধরন",keys:["available services","কি কি কাজ","কী কী সার্ভিস","কোন কাজ হয়","service list","পরিষেবার তালিকা"],answer:"JOS-এ অনলাইন ফর্ম ও আবেদন, ডিজিটাল ডকুমেন্ট সহায়তা, গ্রাফিক্স ও ফটো এডিটিং, বিল পেমেন্ট ও বুকিং সংক্রান্ত সহায়তা, সাইবার ক্যাফে এবং টেকনিক্যাল সহায়তার মতো বিভাগ রয়েছে। নির্দিষ্ট পরিষেবার উপলব্ধতা ও নিয়ম আগে যাচাই করুন।"},
+  {n:"i",title:"যোগাযোগ ও অফিসের ঠিকানা",keys:["phone number","mobile number","যোগাযোগ নম্বর","ফোন নম্বর","ইমেইল ঠিকানা","office address","অফিস কোথায়","কাকদ্বীপ"],answer:"Jana Online Service-এর যোগাযোগ নম্বর +91 99079 92247। ইমেইল janaonlineservice4@gmail.com। অফিসের ঠিকানা Kakdwip, South 24 Parganas, West Bengal 743347, India। ওয়েবসাইটের Contact বিভাগ থেকেও যোগাযোগ করতে পারবেন।"},
+  {n:"i",title:"অভিযোগের অবস্থা",keys:["complaint status","অভিযোগের অবস্থা","টিকিটের অবস্থা","support ticket status"],answer:"আপনার অভিযোগ বা Support Ticket-এর অবস্থা জানতে Help and Support-এর Complaint Status বিভাগ পরীক্ষা করুন। User ID ও অভিযোগের তথ্য কাছে রাখুন।"}
+ ],
+ en:[
+  {n:"i",title:"Official JOS website",keys:["jos website","official website","website link","jana online service website"],answer:"The official Jana Online Service website is suman9907bit.github.io/Add-page. Use its Services, Digital Tools, Updates and Contact sections to find information and useful links."},
+  {n:"i",title:"Account activation",keys:["activation","activate account","pending account","account inactive"],answer:"Your account may not become active immediately after registration. An administrator may need to review and activate it. If the status is Pending, check Account Status again later or contact Support."},
+  {n:"i",title:"My Assigned Services",keys:["assigned services","my services","service not showing"],answer:"The My Assigned Services section shows services assigned to your account by the administrator. If a service is missing, check your account status and contact the administrator or Support."},
+  {n:"i",title:"Digital ID Card",keys:["digital id","id card","barcode"],answer:"If your JOS Digital ID Card is available, open it from the ID Card section of your account or dashboard. Check that the details are correct. Contact Support with your User ID if it is missing."},
+  {n:"i",title:"Account Status Check",keys:["account status","status check","inactive","pending status"],answer:"Use the Account Status Check page with your User ID or the mobile number used during registration. Follow the instructions for the displayed status, such as Active, Inactive or Pending."},
+  {n:"i",title:"Notifications and updates",keys:["notification","notifications","updates","notice"],answer:"Check the website Notice or Updates section and your account Notifications for important JOS announcements. You can tell me the notice topic if you need help understanding it."},
+  {n:"i",title:"Account security and OTP",keys:["security","share otp","share password","otp safety"],answer:"Never share your password or OTP with anyone. Use an OTP only for your own login process. If you suspect unusual account activity, change your password and contact JOS Support."},
+  {n:"i",title:"Government portal disclaimer",keys:["government","government portal","government service","official portal"],answer:"Jana Online Service is not a government organisation. JOS provides links to relevant government and private websites and assistance with digital tasks. JOS does not guarantee application approval, government documents or payment outcomes. Verify rules on the relevant official portal before applying or paying."},
+  {n:"i",title:"Types of services",keys:["available services","service list","what services","services offered"],answer:"JOS service categories include online forms and applications, digital document assistance, graphics and photo editing, bill payment and booking assistance, cyber cafe services and technical help. Availability and rules may vary by service."},
+  {n:"i",title:"Contact and office address",keys:["phone number","mobile number","email address","office address","where is office","kakdwip"],answer:"Jana Online Service contact number: +91 99079 92247. Email: janaonlineservice4@gmail.com. Office: Kakdwip, South 24 Parganas, West Bengal 743347, India. You can also use the Contact section of the website."},
+  {n:"i",title:"Complaint status",keys:["complaint status","ticket status","support ticket status"],answer:"To check a complaint or Support Ticket, open the Complaint Status section under Help and Support. Keep your User ID and complaint details ready."}
+ ],
+ hi:[
+  {n:"i",title:"JOS की आधिकारिक वेबसाइट",keys:["jos website","official website","वेबसाइट लिंक","जोस वेबसाइट"],answer:"Jana Online Service की आधिकारिक वेबसाइट suman9907bit.github.io/Add-page है। यहाँ Services, Digital Tools, Updates और Contact विभाग देखें।"},
+  {n:"i",title:"अकाउंट एक्टिवेशन",keys:["activation","activate account","अकाउंट एक्टिव","pending account"],answer:"रजिस्ट्रेशन के तुरंत बाद अकाउंट सक्रिय होना जरूरी नहीं है। एडमिन जाँच के बाद अकाउंट सक्रिय कर सकता है। Pending दिखने पर बाद में Account Status जाँचें या Support से संपर्क करें।"},
+  {n:"i",title:"My Assigned Services",keys:["assigned services","मेरी सर्विस","service not showing"],answer:"My Assigned Services में एडमिन द्वारा आपके अकाउंट को दी गई सेवाएँ दिखाई देती हैं। कोई सेवा नहीं दिखे तो अकाउंट स्टेटस जाँचें और एडमिन या Support से संपर्क करें।"},
+  {n:"i",title:"Digital ID Card",keys:["digital id","id card","barcode"],answer:"यदि आपका JOS Digital ID Card उपलब्ध है, तो अकाउंट या डैशबोर्ड के ID Card विभाग में खोलें। जानकारी सही जाँचें। कार्ड न दिखे तो User ID के साथ Support को बताएं।"},
+  {n:"i",title:"Account Status Check",keys:["account status","status check","inactive","pending status"],answer:"Account Status Check पेज पर User ID या रजिस्ट्रेशन वाला मोबाइल नंबर डालकर स्थिति देखें। Active, Inactive या Pending के अनुसार आगे बढ़ें।"},
+  {n:"i",title:"Notifications और Updates",keys:["notification","notifications","updates","notice"],answer:"JOS की घोषणाओं के लिए वेबसाइट के Notice या Updates विभाग और अपने अकाउंट के Notifications देखें।"},
+  {n:"i",title:"अकाउंट सुरक्षा और OTP",keys:["security","share otp","share password","otp safety"],answer:"अपना Password या OTP किसी के साथ साझा न करें। OTP केवल अपने लॉगिन के लिए उपयोग करें। संदिग्ध गतिविधि होने पर Password बदलें और JOS Support से संपर्क करें।"},
+  {n:"i",title:"सरकारी पोर्टल की जानकारी",keys:["government","सरकारी","government portal","official portal"],answer:"Jana Online Service कोई सरकारी संस्था नहीं है। JOS सरकारी और निजी वेबसाइटों के लिंक तथा डिजिटल काम में सहायता देता है। आवेदन की मंजूरी, सरकारी दस्तावेज या भुगतान के परिणाम की गारंटी नहीं देता। आवेदन या भुगतान से पहले आधिकारिक पोर्टल के नियम जाँचें।"},
+  {n:"i",title:"सेवाओं के प्रकार",keys:["available services","service list","कौन सी सेवाएँ","क्या काम होता है"],answer:"JOS में ऑनलाइन फॉर्म और आवेदन, डिजिटल दस्तावेज सहायता, ग्राफिक्स और फोटो एडिटिंग, बिल भुगतान और बुकिंग सहायता, साइबर कैफे सेवाएँ और तकनीकी सहायता जैसी श्रेणियाँ हैं। उपलब्धता अलग हो सकती है।"},
+  {n:"i",title:"संपर्क और कार्यालय का पता",keys:["phone number","mobile number","email address","office address","kakdwip","फोन नंबर","ईमेल"],answer:"Jana Online Service संपर्क नंबर +91 99079 92247 है। ईमेल janaonlineservice4@gmail.com है। कार्यालय: Kakdwip, South 24 Parganas, West Bengal 743347, India। वेबसाइट के Contact विभाग का भी उपयोग कर सकते हैं।"},
+  {n:"i",title:"शिकायत की स्थिति",keys:["complaint status","ticket status","शिकायत की स्थिति"],answer:"शिकायत या Support Ticket की स्थिति देखने के लिए Help and Support के Complaint Status विभाग में जाएँ। अपना User ID और शिकायत की जानकारी पास रखें।"}
+ ]
+};
+for (const code of ["bn","en","hi"]) JOS_KB[code].topics.push(...JOS_EXTRA[code]);
+
+// JOS Knowledge Base expansion: practical, step-by-step troubleshooting in all three languages.
+const JOS_DEEP = {
+ bn: [
+  {n:"i",title:"পেমেন্ট Pending বা Failed",keys:["payment pending","payment failed","পেমেন্ট পেন্ডিং","পেমেন্ট ফেল","টাকা কেটেছে","টাকা কেটে গেছে","টাকা কেটে পেমেন্ট হয়নি"],answer:"পেমেন্ট Pending বা Failed হলে প্রথমে একই পেমেন্ট আবার করবেন না। ১) ব্যাংক বা UPI অ্যাপে Transaction Status দেখুন। ২) Transaction ID বা UTR, তারিখ, সময় ও টাকার পরিমাণ লিখে রাখুন। ৩) JOS অর্ডার বা আবেদন পেজে স্ট্যাটাস রিফ্রেশ করে দেখুন। ৪) টাকা কেটে গেলে কিন্তু অর্ডার Pending থাকলে প্রমাণসহ JOS Support-এ জানান। ব্যাংক বা পেমেন্ট সেবাদাতার চূড়ান্ত স্ট্যাটাস না দেখে পেমেন্ট সফল ধরে নেবেন না।"},
+  {n:"i",title:"আবেদন জমা হচ্ছে না",keys:["application submit","form submit","আবেদন জমা হচ্ছে না","ফর্ম সাবমিট হচ্ছে না","submit problem","submit error"],answer:"আবেদন জমা না হলে ১) বাধ্যতামূলক ঘর পূরণ হয়েছে কি না দেখুন। ২) নাম, জন্মতারিখ, মোবাইল ও অন্যান্য তথ্য নথির সঙ্গে মিলিয়ে নিন। ৩) ফাইলের ধরন ও সাইজ পোর্টালের নিয়ম অনুযায়ী করুন। ৪) ইন্টারনেট স্থিতিশীল রেখে একবার রিফ্রেশ করে আবার চেষ্টা করুন। Submit চাপার পর রসিদ বা Application ID না পাওয়া পর্যন্ত জমা হয়েছে ধরে নেবেন না। একই আবেদন বারবার জমা দেবেন না।"},
+  {n:"i",title:"আবেদন Rejected বা Correction",keys:["application rejected","correction","rejected","রিজেক্ট","রিজেকশন","সংশোধন","ভুল সংশোধন","আবেদন বাতিল"],answer:"আবেদন Rejected বা Correction দেখালে স্ট্যাটাসে দেওয়া কারণ বা Remark আগে পড়ুন। কোন তথ্য বা নথি ভুল বলা হয়েছে তা চিহ্নিত করুন। সংশ্লিষ্ট অফিসিয়াল পোর্টালের নিয়ম মেনে শুধু প্রয়োজনীয় সংশোধন করুন এবং নতুন করে জমা দিলে রসিদ সংরক্ষণ করুন। কারণ স্পষ্ট না হলে Application ID ও Remark নিয়ে JOS Support-এ জানান। অনুমোদনের নিশ্চয়তা কেউ দিতে পারে না।"},
+  {n:"i",title:"কোন কাগজপত্র লাগবে",keys:["documents required","কাগজপত্র","কি কি ডকুমেন্ট","কী কী নথি","document list","নথি লাগবে"],answer:"কোন কাগজপত্র লাগবে তা নির্দিষ্ট পরিষেবা ও সংশ্লিষ্ট অফিসিয়াল পোর্টালের নিয়মের ওপর নির্ভর করে। সাধারণভাবে পরিচয়পত্র, ঠিকানার প্রমাণ, ছবি, স্বাক্ষর, মোবাইল নম্বর এবং প্রাসঙ্গিক সার্টিফিকেট লাগতে পারে—সব ক্ষেত্রে নয়। আবেদন করার আগে ওই পরিষেবার Document List যাচাই করুন। অপ্রয়োজনীয় বা ভুল নথি আপলোড করবেন না।"},
+  {n:"i",title:"ছবি বা PDF Upload সমস্যা",keys:["photo upload","pdf upload","file upload","ছবি আপলোড","ফটো আপলোড","পিডিএফ আপলোড","ফাইল আপলোড হচ্ছে না","file size"],answer:"ছবি বা PDF আপলোড না হলে ১) পোর্টাল যে JPG, JPEG বা PDF ফরম্যাট চায় সেটি ব্যবহার করুন। ২) নির্ধারিত ফাইল সাইজ ও মাত্রা পরীক্ষা করুন। ৩) ফাইলের নাম সহজ ইংরেজি অক্ষরে রাখুন। ৪) ফাইলটি খুলে দেখা যাচ্ছে কি না পরীক্ষা করুন। ৫) নেটওয়ার্ক বদলে বা Chrome রিফ্রেশ করে আবার চেষ্টা করুন। পোর্টালের নির্দিষ্ট সাইজ সীমা না জেনে অনুমান করে বলব না—সেই পোর্টালের নির্দেশ দেখুন।"},
+  {n:"i",title:"লগইন হচ্ছে না বা Password ভুল",keys:["cannot login","login failed","wrong password","লগইন হচ্ছে না","পাসওয়ার্ড ভুল","password ভুল","account login problem"],answer:"লগইন না হলে User ID বা মোবাইল নম্বর সঠিকভাবে লিখেছেন কি না দেখুন এবং Caps Lock বা অতিরিক্ত Space আছে কি না পরীক্ষা করুন। Forgot Password সুবিধা থাকলে সেটি ব্যবহার করুন। OTP এলে কাউকে দেবেন না। বারবার ভুল চেষ্টা করে অ্যাকাউন্ট লক হলে কিছুক্ষণ অপেক্ষা করে অফিসিয়াল Support-এ যোগাযোগ করুন।"},
+  {n:"i",title:"OTP আসছে না",keys:["otp not received","otp not coming","ওটিপি আসছে না","otp পাচ্ছি না","verification code not received"],answer:"OTP না এলে ১) নম্বর বা ইমেইল সঠিক কি না দেখুন। ২) SMS Inbox, Spam বা Junk Folder পরীক্ষা করুন। ৩) নেটওয়ার্ক ঠিক আছে কি না দেখুন। ৪) Resend OTP চালু হলে কাউন্টডাউন শেষ হওয়ার পর একবার চাপুন। বারবার OTP চাইবেন না। তবুও না এলে কিছুক্ষণ পরে চেষ্টা করুন বা সংশ্লিষ্ট পোর্টালের Support-এ জানান। OTP বা Password কাউকে বলবেন না।"},
+  {n:"i",title:"ওয়েবসাইট খুলছে না",keys:["website not opening","site down","page not loading","ওয়েবসাইট খুলছে না","সাইট খুলছে না","পেজ লোড হচ্ছে না","blank page"],answer:"ওয়েবসাইট না খুললে ১) মোবাইল ডেটা বা Wi-Fi বদলে পরীক্ষা করুন। ২) Chrome-এ পেজ Reload করুন। ৩) অন্য একটি ব্রাউজার বা Incognito Window-তে খুলে দেখুন। ৪) Chrome আপডেট করুন। ৫) কিছুক্ষণ পর আবার চেষ্টা করুন—সার্ভারেও সাময়িক সমস্যা থাকতে পারে। Password বা ব্যক্তিগত তথ্য অচেনা লিংকে দেবেন না।"},
+  {n:"i",title:"অ্যাকাউন্ট Active নয়",keys:["account inactive","account blocked","account disabled","অ্যাকাউন্ট চালু নয়","অ্যাকাউন্ট ব্লক","inactive দেখাচ্ছে","pending দেখাচ্ছে"],answer:"অ্যাকাউন্ট Active না হলে Account Status Check-এ User ID বা রেজিস্ট্রেশনের মোবাইল দিয়ে স্ট্যাটাস দেখুন। Pending হলে অ্যাডমিন যাচাইয়ের অপেক্ষা করতে হতে পারে। Inactive বা Blocked হলে স্ক্রিনে দেখানো কারণ লিখে Support-এ যোগাযোগ করুন। নতুন অ্যাকাউন্ট খুলে একই তথ্য বারবার জমা দেবেন না।"},
+  {n:"i",title:"প্রোফাইলের তথ্য পরিবর্তন",keys:["edit profile","update profile","change mobile","প্রোফাইল এডিট","তথ্য পরিবর্তন","মোবাইল নম্বর পরিবর্তন","নাম সংশোধন"],answer:"প্রোফাইলের তথ্য বদলাতে Dashboard-এর Profile বা Edit Profile বিভাগ দেখুন। যে ঘর সম্পাদনার অনুমতি আছে শুধু সেটিই পরিবর্তন করুন। নাম বা জন্মতারিখের মতো গুরুত্বপূর্ণ তথ্য বদলাতে প্রমাণপত্র লাগতে পারে। Save করার পরে আবার Profile খুলে তথ্য ঠিকমতো আপডেট হয়েছে কি না যাচাই করুন।"},
+  {n:"i",title:"অর্ডার বা কাজের Status",keys:["order status","work status","application status","অর্ডারের অবস্থা","কাজের স্ট্যাটাস","আবেদনের স্ট্যাটাস","কাজ কতদূর"],answer:"অর্ডার বা কাজের অবস্থা জানতে সংশ্লিষ্ট Dashboard-এর Order Status, Application Status বা Track বিভাগ খুলুন। Order ID বা Application ID এবং প্রয়োজনীয় রেফারেন্স কাছে রাখুন। Pending, Processing বা Completed—যে স্ট্যাটাস দেখাবে তার বিবরণ পড়ুন। স্ট্যাটাস আপডেট না হলে রেফারেন্স নম্বরসহ Support-এ জানান।"},
+  {n:"i",title:"প্রিন্ট বা Download সমস্যা",keys:["print problem","download problem","প্রিন্ট হচ্ছে না","ডাউনলোড হচ্ছে না","pdf download","save file"],answer:"প্রিন্ট বা ডাউনলোড না হলে ১) ফাইলটি আগে খুলে দেখুন। ২) ফোনে Download Folder এবং কম্পিউটারে Downloads পরীক্ষা করুন। ৩) প্রিন্টের আগে সঠিক Printer, Paper Size ও Orientation বেছে নিন। ৪) PDF হলে PDF Reader থেকে Print চেষ্টা করুন। ব্রাউজারের Download Permission ও স্টোরেজ খালি আছে কি না দেখুন।"},
+  {n:"i",title:"JOS Smart Tools ও Photo Studio",keys:["photo studio","passport photo","smart tools","ফটো স্টুডিও","পাসপোর্ট ছবি","ছবি এডিট","ব্যাকগ্রাউন্ড রিমুভ","background remove"],answer:"JOS Digital Tools বা Photo Studio-তে উপলব্ধ টুল খুলে ছবি আপলোড করুন। প্রয়োজনীয় সাইজ, কপি সংখ্যা, ব্যাকগ্রাউন্ড বা এডিটিং অপশন নির্বাচন করে Preview পরীক্ষা করুন। প্রিন্ট বা Download করার আগে মুখ, ছবি কাটিং, মাপ ও পেজ লেআউট ভালোভাবে দেখুন। AI Background Remove বা অন্য স্বয়ংক্রিয় টুলের ফল নিখুঁত নাও হতে পারে—প্রয়োজনে হাতে Edge ঠিক করুন।"},
+  {n:"i",title:"সঠিক Support-এ কী তথ্য দেবেন",keys:["contact support","support details","support ticket","সাপোর্টে কী দেব","অভিযোগ জানাব","সমস্যা রিপোর্ট","কীভাবে অভিযোগ"],answer:"Support-এ সমস্যা জানালে পরিষেবার নাম, সমস্যাটি কখন হয়েছে, স্ক্রিনে দেখানো Error বা Remark, Order ID বা Application ID এবং প্রয়োজন হলে স্ক্রিনশট দিন। Password, OTP, সম্পূর্ণ ব্যাংক কার্ড নম্বর বা গোপন তথ্য পাঠাবেন না। JOS-এর প্রকাশিত Contact বা Help and Support বিভাগ ব্যবহার করুন।"}
+ ],
+ en: [
+  {n:"i",title:"Payment Pending or Failed",keys:["payment pending","payment failed","money deducted","amount deducted","upi failed"],answer:"If a payment is Pending or Failed, do not immediately pay again. 1) Check the transaction status in your bank or UPI app. 2) Save the UTR or transaction ID, date, time and amount. 3) Refresh the relevant JOS order or application status. 4) If money was debited but the order remains Pending, contact JOS Support with proof. Do not treat it as successful until the bank or payment provider confirms it."},
+  {n:"i",title:"Application or Form Won't Submit",keys:["application submit","form submit","cannot submit","submit error","form not submitting"],answer:"If a form will not submit: 1) Complete all required fields. 2) Check names, dates and other details against the source documents. 3) Verify file type and size limits. 4) Use a stable connection and refresh once before retrying. Do not assume submission succeeded until you receive a receipt or Application ID. Avoid submitting the same application repeatedly."},
+  {n:"i",title:"Rejected Application or Correction",keys:["application rejected","correction required","rejected","application cancelled"],answer:"If an application is Rejected or marked for Correction, read the official remark first. Identify the exact field or document that needs correction. Make only the required changes according to the portal's rules, then save the new receipt. If the reason is unclear, contact JOS Support with the Application ID and remark. Approval cannot be guaranteed."},
+  {n:"i",title:"Required Documents",keys:["documents required","document list","which documents","what documents"],answer:"Required documents depend on the selected service and the relevant official portal. Common examples may include identity proof, address proof, photograph, signature, mobile number or a relevant certificate—but not every service needs all of them. Check that service's official document list before applying. Do not upload irrelevant or incorrect documents."},
+  {n:"i",title:"Photo or PDF Upload Failed",keys:["photo upload","pdf upload","file upload","upload failed","file size"],answer:"If a photo or PDF will not upload: 1) Use a format accepted by the portal, such as JPG, JPEG or PDF where allowed. 2) Check the exact file-size and dimension limits. 3) Use a simple filename. 4) Confirm the file opens correctly. 5) Retry with a stable connection or updated Chrome. Check the portal's own limits rather than guessing them."},
+  {n:"i",title:"Cannot Login or Wrong Password",keys:["cannot login","login failed","wrong password","account login problem"],answer:"If login fails, check your User ID or mobile number and remove accidental spaces. Check Caps Lock. Use the official Forgot Password option if available. Never share an OTP. If repeated attempts lock the account, wait and contact the service's official support."},
+  {n:"i",title:"OTP Not Received",keys:["otp not received","otp not coming","verification code not received"],answer:"If an OTP does not arrive: 1) Verify the registered mobile number or email. 2) Check SMS Inbox, Spam or Junk. 3) Check network connectivity. 4) If Resend OTP is available, wait for its countdown and request once. Avoid repeated requests. If it still fails, contact the relevant portal's support. Never share your OTP."},
+  {n:"i",title:"Website Not Opening",keys:["website not opening","site down","page not loading","blank page"],answer:"If a website does not open: 1) Try another mobile-data or Wi-Fi connection. 2) Reload the page in Chrome. 3) Test another browser or an Incognito window. 4) Update Chrome. 5) Try again later because the server may be temporarily unavailable. Never enter passwords on unfamiliar links."},
+  {n:"i",title:"Account Not Active",keys:["account inactive","account blocked","account disabled","pending account","inactive status"],answer:"Open Account Status Check and use your User ID or registered mobile number. Pending may mean administrator review is still required. If the status is Inactive or Blocked, note the displayed reason and contact Support. Do not create repeated accounts with the same details."},
+  {n:"i",title:"Edit or Update Profile",keys:["edit profile","update profile","change mobile","change name"],answer:"Open Profile or Edit Profile from your dashboard. Change only fields that are editable. Important changes, such as name or date of birth, may require supporting proof. Save and reopen the profile to confirm the update."},
+  {n:"i",title:"Order or Work Status",keys:["order status","work status","application status","track order","track application"],answer:"Open Order Status, Application Status or Track in the relevant dashboard. Keep your Order ID or Application ID ready. Read the displayed status, such as Pending, Processing or Completed. If it does not update, contact Support with the reference number."},
+  {n:"i",title:"Printing or Download Problem",keys:["print problem","download problem","cannot print","cannot download","save file"],answer:"If printing or downloading fails: 1) Open the file first. 2) Check the Downloads folder. 3) Select the correct printer, paper size and orientation. 4) For PDFs, try printing from a PDF reader. Check browser download permissions and available device storage."},
+  {n:"i",title:"JOS Smart Tools and Photo Studio",keys:["photo studio","passport photo","smart tools","background remove","photo editing"],answer:"Open the available tool from JOS Digital Tools or Photo Studio. Upload the image, choose the required size, copy count, background or editing option, and inspect the preview. Before printing or downloading, verify the face crop, dimensions and page layout. Automatic AI background removal may need manual edge correction."},
+  {n:"i",title:"What to Include in a Support Request",keys:["contact support","support ticket","report a problem","what details support"],answer:"When contacting Support, include the service name, when the issue occurred, the exact error or remark, the Order ID or Application ID, and a screenshot if useful. Never send your password, OTP, full bank-card number or other secret information. Use the published JOS Contact or Help and Support section."}
+ ],
+ hi: [
+  {n:"i",title:"भुगतान Pending या Failed",keys:["payment pending","payment failed","पैसे कट गए","upi failed","भुगतान अटका"],answer:"भुगतान Pending या Failed हो तो तुरंत दोबारा भुगतान न करें। 1) बैंक या UPI ऐप में Transaction Status देखें। 2) UTR या Transaction ID, तारीख, समय और राशि सुरक्षित रखें। 3) JOS ऑर्डर या आवेदन का स्टेटस रीफ्रेश करें। 4) पैसे कटे हों लेकिन ऑर्डर Pending हो तो प्रमाण के साथ JOS Support को बताएं। बैंक या भुगतान सेवा की पुष्टि के बिना भुगतान सफल न मानें।"},
+  {n:"i",title:"आवेदन या Form Submit नहीं हो रहा",keys:["application submit","form submit","submit error","फॉर्म जमा नहीं","आवेदन जमा नहीं"],answer:"फॉर्म Submit न हो तो 1) सभी जरूरी फ़ील्ड भरें। 2) नाम और तारीख दस्तावेज़ से मिलाएँ। 3) फ़ाइल का प्रकार और आकार जाँचें। 4) स्थिर इंटरनेट के साथ एक बार रीफ्रेश करके कोशिश करें। Receipt या Application ID मिलने तक आवेदन जमा हुआ न मानें। एक ही आवेदन बार-बार न भेजें।"},
+  {n:"i",title:"आवेदन Rejected या Correction",keys:["application rejected","correction","rejected","आवेदन रिजेक्ट","सुधार"],answer:"आवेदन Rejected या Correction दिखे तो पहले आधिकारिक Remark पढ़ें। गलत जानकारी या दस्तावेज़ पहचानें और पोर्टल के नियम के अनुसार सुधार करें। नई Receipt सुरक्षित रखें। कारण स्पष्ट न हो तो Application ID और Remark के साथ JOS Support से संपर्क करें। मंजूरी की गारंटी नहीं दी जा सकती।"},
+  {n:"i",title:"जरूरी दस्तावेज़",keys:["documents required","document list","कौन से दस्तावेज","कागजात"],answer:"जरूरी दस्तावेज़ सेवा और संबंधित आधिकारिक पोर्टल के नियम पर निर्भर करते हैं। सामान्य उदाहरण पहचान प्रमाण, पता प्रमाण, फोटो, हस्ताक्षर, मोबाइल नंबर या संबंधित प्रमाणपत्र हो सकते हैं—हर सेवा में सभी जरूरी नहीं होते। आवेदन से पहले उस सेवा की आधिकारिक सूची जाँचें।"},
+  {n:"i",title:"Photo या PDF Upload समस्या",keys:["photo upload","pdf upload","file upload","upload failed","फोटो अपलोड"],answer:"फोटो या PDF अपलोड न हो तो 1) पोर्टल द्वारा स्वीकार किया गया फ़ॉर्मेट चुनें। 2) फ़ाइल का आकार और माप जाँचें। 3) आसान फ़ाइल नाम रखें। 4) फ़ाइल खुल रही है या नहीं देखें। 5) स्थिर इंटरनेट और अपडेटेड Chrome से फिर कोशिश करें। सीमा का अनुमान न लगाएँ; पोर्टल के निर्देश देखें।"},
+  {n:"i",title:"Login नहीं हो रहा",keys:["cannot login","login failed","wrong password","लॉगिन नहीं","पासवर्ड गलत"],answer:"Login न हो तो User ID या मोबाइल नंबर जाँचें और अतिरिक्त Space हटाएँ। Caps Lock देखें। उपलब्ध हो तो आधिकारिक Forgot Password विकल्प उपयोग करें। OTP किसी को न बताएँ। बार-बार गलत प्रयास से अकाउंट लॉक हो तो Support से संपर्क करें।"},
+  {n:"i",title:"OTP नहीं मिल रहा",keys:["otp not received","otp not coming","ओटीपी नहीं आया"],answer:"OTP न मिले तो 1) रजिस्टर्ड मोबाइल या ईमेल जाँचें। 2) SMS Inbox और Spam देखें। 3) नेटवर्क जाँचें। 4) Resend OTP का काउंटडाउन पूरा होने पर एक बार अनुरोध करें। बार-बार अनुरोध न करें। फिर भी समस्या हो तो संबंधित पोर्टल के Support से संपर्क करें। OTP साझा न करें।"},
+  {n:"i",title:"Website नहीं खुल रही",keys:["website not opening","site down","page not loading","वेबसाइट नहीं खुल रही"],answer:"Website न खुले तो 1) दूसरा मोबाइल डेटा या Wi-Fi आज़माएँ। 2) Chrome में Reload करें। 3) दूसरे ब्राउज़र या Incognito में देखें। 4) Chrome अपडेट करें। 5) कुछ समय बाद फिर कोशिश करें; सर्वर अस्थायी रूप से बंद हो सकता है। अनजान लिंक पर Password न डालें।"},
+  {n:"i",title:"Account Active नहीं है",keys:["account inactive","account blocked","account disabled","pending status"],answer:"Account Status Check में User ID या रजिस्टर्ड मोबाइल नंबर डालें। Pending का मतलब एडमिन की जाँच बाकी हो सकती है। Inactive या Blocked हो तो दिखाया गया कारण नोट करके Support से संपर्क करें। एक ही जानकारी से बार-बार नया अकाउंट न बनाएँ।"},
+  {n:"i",title:"Profile की जानकारी बदलें",keys:["edit profile","update profile","change mobile","प्रोफाइल बदलें"],answer:"Dashboard में Profile या Edit Profile खोलें। केवल उन्हीं फ़ील्ड को बदलें जिनकी अनुमति है। नाम या जन्मतिथि जैसे बदलाव के लिए प्रमाण माँगा जा सकता है। Save करने के बाद दोबारा Profile खोलकर जाँचें।"},
+  {n:"i",title:"Order या काम का Status",keys:["order status","work status","application status","track order"],answer:"संबंधित Dashboard में Order Status, Application Status या Track खोलें। Order ID या Application ID पास रखें। Pending, Processing या Completed जैसे स्टेटस का विवरण पढ़ें। अपडेट न हो तो रेफरेंस नंबर के साथ Support को बताएँ।"},
+  {n:"i",title:"Print या Download समस्या",keys:["print problem","download problem","cannot print","cannot download"],answer:"Print या Download न हो तो 1) फ़ाइल पहले खोलें। 2) Downloads फ़ोल्डर देखें। 3) सही Printer, Paper Size और Orientation चुनें। 4) PDF Reader से प्रिंट आज़माएँ। Browser की Download Permission और खाली स्टोरेज भी जाँचें।"},
+  {n:"i",title:"JOS Smart Tools और Photo Studio",keys:["photo studio","passport photo","smart tools","background remove"],answer:"JOS Digital Tools या Photo Studio से उपलब्ध टूल खोलें। फोटो अपलोड करें, आकार, कॉपी, बैकग्राउंड या एडिटिंग विकल्प चुनें और Preview देखें। Print या Download से पहले फोटो का Crop, माप और पेज लेआउट जाँचें। AI Background Remove में कभी-कभी किनारों को हाथ से ठीक करना पड़ सकता है।"},
+  {n:"i",title:"Support को कौन सी जानकारी दें",keys:["contact support","support ticket","report a problem"],answer:"Support को सेवा का नाम, समस्या कब हुई, स्क्रीन पर दिखा Error या Remark, Order ID या Application ID और जरूरत हो तो Screenshot दें। Password, OTP या पूरा बैंक कार्ड नंबर कभी न भेजें। JOS के प्रकाशित Contact या Help and Support विभाग का उपयोग करें।"}
+ ]
+};
+for (const code of ["bn","en","hi"]) JOS_KB[code].topics.push(...JOS_DEEP[code]);
+
+const state={active:false,ringing:false,lang:null,stage:"idle",muted:false,speaker:false,recognition:null,listening:false,langTimer:null,callTimer:null,seconds:0,lastAnswer:"",history:[],ringTimer:null,autoTimer:null,audioCtx:null,soundTimer:null};
+const $=id=>document.getElementById(id);
+const voiceLocale={bn:"bn-IN",en:"en-IN",hi:"hi-IN"};
+const langName={bn:"বাংলা",en:"English",hi:"हिन्दी"};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),2400);}
+function overlay(id,on){$(id).classList.toggle("show",!!on);}
+function transcript(who,msg){$("transcript").innerHTML="<b>"+escapeHTML(who)+":</b> "+escapeHTML(msg);}
+function setStatus(s,title,sub){$("callState").textContent=s;$("callTitle").textContent=title;$("callSub").textContent=sub;}
+function speak(text,then){state.lastAnswer=text;if(state.muted){if(then)then();return;}if(!("speechSynthesis"in window)){transcript("JOS",text);if(then)then();return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voiceLocale[state.lang||"en"];u.rate=.93;u.pitch=1;u.volume=1;
+ const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(x=>x.lang.toLowerCase().startsWith((state.lang||"en")+"-"));if(v)u.voice=v;
+ u.onstart=()=>{$("wave").classList.add("active");$("callState").textContent="ASSISTANT SPEAKING";};
+ u.onend=()=>{$("wave").classList.remove("active");if(then)then();};u.onerror=()=>{$("wave").classList.remove("active");if(then)then();};
+ transcript("JOS",text);speechSynthesis.speak(u);
+}
+function audioContext(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return null;
+  if(!state.audioCtx)state.audioCtx=new C();
+  if(state.audioCtx.state==="suspended")state.audioCtx.resume();
+  return state.audioCtx;
+ }catch(e){return null;}
+}
+function playNote(freq,at,duration,volume=.08,wave="triangle"){
+ const c=audioContext();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();
+ o.type=wave;o.frequency.setValueAtTime(freq,at);
+ filter.type="lowpass";filter.frequency.setValueAtTime(2400,at);
+ g.gain.setValueAtTime(.0001,at);
+ g.gain.exponentialRampToValueAtTime(Math.max(.001,volume),at+.045);
+ g.gain.setValueAtTime(Math.max(.001,volume)*.72,at+Math.max(.06,duration*.55));
+ g.gain.exponentialRampToValueAtTime(.0001,at+duration);
+ o.connect(filter);filter.connect(g);g.connect(c.destination);
+ o.start(at);o.stop(at+duration+.03);
+}
+function playChord(notes,at,duration,volume=.025){
+ notes.forEach((f,i)=>playNote(f,at,duration,volume,i===0?"sine":"triangle"));
+}
+function stopCallSound(){
+ clearInterval(state.soundTimer);state.soundTimer=null;
+ clearTimeout(state.ringTimer);state.ringTimer=null;
+}
+function callMusicPhrase(){
+ const c=audioContext();if(!c)return;
+ const t=c.currentTime+.04;
+ // Soft corporate intro chord, followed by a warm, memorable melodic phrase.
+ playChord([261.63,329.63,392.00],t,1.35,.024);
+ const melody=[
+  [523.25,0,.34],[659.25,.38,.34],[783.99,.76,.48],[659.25,1.28,.34],
+  [587.33,1.66,.34],[659.25,2.04,.34],[783.99,2.42,.55],[1046.50,3.02,.72]
+ ];
+ melody.forEach(([f,offset,d])=>playNote(f,t+offset,d,.105,"triangle"));
+ // Gentle lower harmony gives the sound a musical, less notification-like quality.
+ [[392,0,.8],[440,.78,.8],[392,1.65,.8],[349.23,2.42,1.0],[392,3.0,.8]]
+  .forEach(([f,offset,d])=>playNote(f,t+offset,d,.035,"sine"));
+}
+function ringSound(){
+ stopCallSound();
+ const play=()=>{if(state.ringing)callMusicPhrase();};
+ play();
+ state.soundTimer=setInterval(play,4900);
+}
+function connectionMusic(){
+ stopCallSound();
+ callMusicPhrase();
+}
+function startCall(mode="incoming"){if(state.active||state.ringing)return;clearTimeout(state.autoTimer);state.ringing=true;state.callMode=mode;state.lang=null;state.stage="ringing";$ ("callOverlay").classList.add("show");$("incomingActions").classList.remove("hidden");$("activeActions").classList.add("hidden");$("callTopLabel").textContent=mode==="outgoing"?"CALLING JOS":"INCOMING CALL";$("callTimer").textContent=mode==="outgoing"?"Connecting…":"Incoming call…";setStatus(mode==="outgoing"?"CONNECTING…":"INCOMING CALL","Jana Online Service","JOS Associated");$("headerStatus").textContent=mode==="outgoing"?"CALLING JOS":"INCOMING CALL";if(mode==="outgoing"){connectionMusic();setTimeout(()=>{if(state.ringing){stopCallSound();acceptCall(true);}},4200);}else ringSound();}
+function scheduleAutoCall(){clearTimeout(state.autoTimer);if(state.active||state.ringing)return;state.autoTimer=setTimeout(()=>{if(!state.active&&!state.ringing)startCall("incoming");},60000);}
+function acceptCall(fromOutgoing=false){if(!state.ringing)return;stopCallSound();state.ringing=false;state.active=true;state.stage="language";if("speechSynthesis"in window)speechSynthesis.cancel();$("incomingActions").classList.add("hidden");$("activeActions").classList.remove("hidden");$("callTimer").textContent="00:00";$("headerStatus").textContent="CALL CONNECTED";setStatus("CALL CONNECTED","Jana Online Service","JOS Associated");state.seconds=0;clearInterval(state.callTimer);state.callTimer=setInterval(()=>{state.seconds++;const m=String(Math.floor(state.seconds/60)).padStart(2,"0"),s=String(state.seconds%60).padStart(2,"0");$("callTimer").textContent=m+":"+s;},1000);transcript("JOS","Calling for JOS Associated");overlay("languageOverlay",true);$("langTimer").textContent="Choose language";speak("Calling for JOS Associated. Welcome to Jana Online Service. Please select your language. Bengali, English or Hindi.");}
+function rejectCall(){if(!state.ringing)return;state.ringing=false;stopCallSound();overlay("callOverlay",false);if("speechSynthesis"in window)speechSynthesis.cancel();$("headerStatus").textContent="SYSTEM READY";toast("Call declined");scheduleAutoCall();}
+function endCall(){if(!state.active&&!state.ringing)return;if(state.ringing){rejectCall();return;}const lang=state.lang||"en";stopListening();clearInterval(state.callTimer);if("speechSynthesis"in window)speechSynthesis.cancel();overlay("languageOverlay",false);overlay("menuOverlay",false);const duration=$("callTimer").textContent;state.history.unshift({date:new Date().toLocaleString(),duration,lang:langName[lang]});state.history=state.history.slice(0,8);renderHistory();state.active=false;state.ringing=false;state.stage="idle";stopCallSound();$("headerStatus").textContent="SYSTEM READY";$("callOverlay").classList.remove("show");$("wave").classList.remove("active");toast("Call ended · Duration "+duration);scheduleAutoCall();}
+function chooseLanguage(lang){if(!state.active||state.stage!=="language")return;state.lang=lang;state.stage="menu";overlay("languageOverlay",false);setStatus("LANGUAGE SELECTED","JOS Voice Assistant",langName[lang]+" · Ready to help");const d=JOS_KB[lang];speak(d.menuPrompt,()=>{if(state.active)showMenu();});}
+function showMenu(){if(!state.active||!state.lang)return;const d=JOS_KB[state.lang];$("menuTitle").textContent=d.menuTitle;$("menuDesc").textContent=d.menuDesc;$("menuGrid").innerHTML="";d.topics.forEach(t=>{const b=document.createElement("button");b.className="menuitem";b.innerHTML='<span class="n">'+escapeHTML(t.n)+'</span><b>'+escapeHTML(t.title)+'</b>';b.addEventListener("click",()=>{overlay("menuOverlay",false);answerTopic(t);});$("menuGrid").appendChild(b);});overlay("menuOverlay",true);}
+function answerTopic(t){if(!t)return;state.stage="answer";setStatus("INFORMATION","JOS Assistant",t.title);speak(t.answer,()=>{if(!state.active)return;state.stage="menu";});}
+function normalize(s){return String(s).toLowerCase().normalize("NFKC").replace(/[।!?.,;:()[\]{}"'`~!@#$%^&*_+=<>/\\|-]/g," ").replace(/\s+/g," ").trim();}
+function findAnswer(text){
+ const q=normalize(text);if(!q)return null;
+ const words=q.split(" ").filter(w=>w.length>1);
+ let best=null,bestScore=0;
+ for(const t of JOS_KB[state.lang].topics){
+  let score=0;const title=normalize(t.title);
+  if(title&&q.includes(title))score+=10;
+  for(const k of (t.keys||[])){
+   const nk=normalize(k);if(!nk)continue;
+   if(q===nk)score+=12;
+   else if(q.includes(nk))score+=Math.min(10,4+nk.split(" ").length*1.7);
+   else{
+    const kw=nk.split(" ").filter(w=>w.length>1);
+    let hits=0;for(const w of kw)if(words.includes(w)||q.includes(w))hits++;
+    if(hits&&hits===kw.length)score+=5;
+    else if(hits>=2)score+=3.5;
+    else if(hits===1&&widerWordMatch(words,kw[0]))score+=1.8;
+   }
+  }
+  const tw=title.split(" ").filter(w=>w.length>2);
+  let titleHits=0;for(const w of tw)if(words.includes(w))titleHits++;
+  if(titleHits>=2)score+=titleHits*1.5;
+  if(score>bestScore){bestScore=score;best=t;}
+ }
+ return bestScore>=2.5?best:null;
+}
+function widerWordMatch(words,needle){
+ if(!needle||needle.length<4)return false;
+ return words.some(w=>w.length>=4&&(w.startsWith(needle)||needle.startsWith(w)));
+}
+function processQuestion(text){if(!state.active||!state.lang)return;stopListening();transcript("YOU",text);setStatus("UNDERSTANDING","Finding an answer…","Matching your question with JOS information");const t=findAnswer(text);if(t)answerTopic(t);else speak(JOS_KB[state.lang].noAnswer+" "+JOS_KB[state.lang].askMore,()=>{if(state.active)showMenu();});}
+function handleKey(key){if(!state.active){toast("Start a virtual call first");return;}if(state.stage==="language"){if(key==="1")chooseLanguage("bn");else if(key==="2")chooseLanguage("en");else if(key==="3")chooseLanguage("hi");else toast("Choose 1, 2 or 3");return;}if(!state.lang)return;if(key==="*"){speak(JOS_KB[state.lang].menuPrompt);return;}if(key==="#"){showMenu();return;}if(key==="0"){answerTopic(JOS_KB[state.lang].topics.find(x=>x.n==="0"));return;}const t=JOS_KB[state.lang].topics.find(x=>x.n===key);if(t){$("dialDisplay").textContent=key;answerTopic(t);}else toast("Choose a valid menu number");}
+function startListening(){if(!state.active||!state.lang){toast("Select a language first");return;}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Voice recognition is not supported here. Use Keypad or Services.");return;}stopListening();const r=new SR();state.recognition=r;r.lang=voiceLocale[state.lang];r.interimResults=true;r.continuous=false;r.maxAlternatives=3;state.listening=true;setStatus("LISTENING","I'm listening…","Speak clearly in "+langName[state.lang]);$("micBtn").classList.add("active");$("wave").classList.add("active");let finalText="";r.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const tx=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=tx;else interim+=tx;}if(interim)transcript("YOU",interim);if(finalText.trim())transcript("YOU",finalText.trim());};r.onerror=e=>{state.listening=false;$("micBtn").classList.remove("active");$("wave").classList.remove("active");if(e.error==="not-allowed")toast("Allow microphone permission in browser settings");else if(e.error!=="no-speech")toast("Voice recognition error. Use keypad.");};r.onend=()=>{state.listening=false;$("micBtn").classList.remove("active");$("wave").classList.remove("active");if(finalText.trim())processQuestion(finalText.trim());else if(state.active)setStatus("CALL CONNECTED","JOS Voice Assistant","You can speak again or use Services");};try{r.start();}catch(e){state.listening=false;toast("Could not start microphone");}}
+function stopListening(){if(state.recognition){try{state.recognition.onend=null;state.recognition.stop();}catch(e){}state.recognition=null;}state.listening=false;$("micBtn").classList.remove("active");$("wave").classList.remove("active");}
+function renderHistory(){const list=$("historyList");$("historyCount").textContent=state.history.length+" calls";if(!state.history.length){list.className="empty";list.textContent="Your recent virtual calls will appear here.";return;}list.className="";list.innerHTML=state.history.map(x=>'<div class="history-item"><span class="history-icon">☎</span><span style="flex:1"><b>JOS Voice Assistant</b><small>'+escapeHTML(x.date)+' · '+escapeHTML(x.lang)+'</small></span><small>'+escapeHTML(x.duration)+'</small></div>').join("");}
+function quickTopic(n){if(!state.active){startCall("outgoing");const wait=setInterval(()=>{if(state.active){clearInterval(wait);setTimeout(()=>{if(state.stage==="language")chooseLanguage("bn");setTimeout(()=>handleKey(n),250);},250);}},100);}else handleKey(n);}
+$("callBtn").addEventListener("click",()=>startCall("outgoing"));$("outgoingBtn").addEventListener("click",()=>startCall("outgoing"));$("acceptBtn").addEventListener("click",acceptCall);$("rejectBtn").addEventListener("click",rejectCall);$("endBtn").addEventListener("click",endCall);$("closeCall").addEventListener("click",()=>{if(state.active)toast("Use End Call to disconnect");else rejectCall();});
+$("keypadBtn").addEventListener("click",()=>{$("dialpad").classList.toggle("hidden");});$("menuBtn").addEventListener("click",showMenu);$("micBtn").addEventListener("click",startListening);$("repeatBtn").addEventListener("click",()=>{if(state.lastAnswer)speak(state.lastAnswer);else if(state.lang)speak(JOS_KB[state.lang].menuPrompt);});$("muteBtn").addEventListener("click",()=>{state.muted=!state.muted;$("muteBtn").classList.toggle("active",state.muted);$("muteBtn").querySelector(".control span:last-child").textContent=state.muted?"Unmute":"Mute";toast(state.muted?"Microphone muted":"Microphone unmuted");if(state.muted&&"speechSynthesis"in window)speechSynthesis.cancel();});
+$("speakerBtn").addEventListener("click",()=>{state.speaker=!state.speaker;$("speakerBtn").classList.toggle("active",state.speaker);toast(state.speaker?"Speaker mode enabled":"Speaker mode disabled");});
+$("keypad").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)handleKey(b.dataset.key);});
+document.querySelectorAll(".lang").forEach(b=>b.addEventListener("click",()=>chooseLanguage(b.dataset.lang)));
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>quickTopic(b.dataset.topic)));
+$("closeMenu").addEventListener("click",()=>overlay("menuOverlay",false));$("helpBtn").addEventListener("click",()=>overlay("helpOverlay",true));$("closeHelp").addEventListener("click",()=>overlay("helpOverlay",false));
+$("soundToggle").addEventListener("click",()=>{state.muted=!state.muted;$("soundToggle").textContent=state.muted?"🔇":"🔊";toast(state.muted?"Voice muted":"Voice enabled");if(state.muted&&"speechSynthesis"in window)speechSynthesis.cancel();});
+document.addEventListener("keydown",e=>{if(/^[0-9*#]$/.test(e.key)&&state.active&&!e.repeat)handleKey(e.key);if(e.key==="Escape"){if(state.active)overlay("menuOverlay",false);overlay("helpOverlay",false);}});
+[...document.querySelectorAll(".overlay")].forEach(o=>o.addEventListener("click",e=>{if(e.target===o&&o.id==="helpOverlay")overlay("helpOverlay",false);}));
+// Unlock audio after the first user gesture so later automatic ringing can play where browser policy permits.
+document.addEventListener("pointerdown",()=>{audioContext();},{once:true,passive:true});
+// Automatically offer an incoming JOS call one minute after the page becomes idle.
+scheduleAutoCall();
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
